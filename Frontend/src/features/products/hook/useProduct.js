@@ -6,6 +6,7 @@ import {
   getProductById,
   getSellerProducts,
   createVariant,
+  deleteVariant,
 } from "../services/product.api";
 import { useDispatch } from "react-redux";
 import {
@@ -76,6 +77,18 @@ export const useProduct = () => {
     }
   };
 
+  const handleDeleteVariant = async ({ productId, variantId }) => {
+    dispatch(setloading(true));
+    try {
+      const data = deleteVariant({ productId, variantId });
+      return data;
+    } catch (error) {
+      dispatch(seterror(error.message));
+    } finally {
+      dispatch(setloading(false));
+    }
+  };
+
   return {
     handleCreateProduct,
     handleGetSellerProducts,
@@ -83,6 +96,7 @@ export const useProduct = () => {
     handleEditProduct,
     handleGetProduct,
     handleGetAllProducts,
-    handleCreateVariant
+    handleCreateVariant,
+    handleDeleteVariant
   };
 };

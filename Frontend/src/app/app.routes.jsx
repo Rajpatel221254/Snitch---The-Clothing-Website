@@ -11,6 +11,11 @@ import Home from "../features/products/pages/Home.jsx";
 import ProductDetails from "../features/products/pages/ProductDetails.jsx";
 import Products from "../features/products/pages/Products.jsx";
 import SellerProductDetails from "../features/products/pages/SellerProductDetails.jsx";
+import WishlistPage from "../features/products/pages/WishlistPage.jsx";
+import ContactPage from "../features/shared/pages/ContactPage.jsx";
+import AboutPage from "../features/shared/pages/AboutPage.jsx";
+import PrivacyPage from "../features/shared/pages/PrivacyPage.jsx";
+import TermsPage from "../features/shared/pages/TermsPage.jsx";
 
 export const routes = createBrowserRouter([
   {
@@ -30,28 +35,68 @@ export const routes = createBrowserRouter([
     element: <Login />,
   },
   {
-    path: '/products',
-    element: <Products />
+    path: "/products",
+    element: <Products />,
+  },
+  {
+    path: "/contact",
+    element: <ContactPage />
+  },
+  {
+    path: "/about", 
+    element: <AboutPage />
+  },
+  {
+    path: "/privacy",
+    element: <PrivacyPage />
+  },
+  {
+    path: "/terms",
+    element: <TermsPage />
+  },
+  {
+    path: "/wishlist",
+    element: (
+      <Protected role="buyer">
+        <WishlistPage />
+      </Protected>
+    ),
   },
   {
     path: "/seller",
     children: [
       {
-        path: 'dashboard',
-        element: <Protected role="seller"><DashboardPage /></Protected>
+        path: "dashboard",
+        element: (
+          <Protected role="seller">
+            <DashboardPage />
+          </Protected>
+        ),
       },
       {
         path: "create-product",
-        element: <Protected role="seller"><CreateProduct /></Protected>
+        element: (
+          <Protected role="seller">
+            <CreateProduct />
+          </Protected>
+        ),
       },
       {
-        path: 'edit/:id',
-        element: <Protected role="seller"><EditProductPage /></Protected>
+        path: "edit/:id",
+        element: (
+          <Protected role="seller">
+            <EditProductPage />
+          </Protected>
+        ),
       },
       {
         path: "product/:id",
-        element: <Protected role="seller"><SellerProductDetails /></Protected>
-      }
-    ]
-  }
+        element: (
+          <Protected role="seller">
+            <SellerProductDetails />
+          </Protected>
+        ),
+      },
+    ],
+  },
 ]);

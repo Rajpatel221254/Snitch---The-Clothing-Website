@@ -1,6 +1,6 @@
 import express from "express";
 import { authenticateSeller, authenticateUser } from "../middleware/auth.middleware.js";
-import { createProduct, getAllProduct,deleteProduct, editProduct, getProduct, getSellerProducts, createVariant } from "../controller/product.controller.js";
+import { createProduct, getAllProduct,deleteProduct, editProduct, getProduct, getSellerProducts, createVariant, deleteVariant } from "../controller/product.controller.js";
 import multer from "multer";
 import { validateCreateProduct } from "../validators/product.validator.js";
 
@@ -53,6 +53,13 @@ router.put('/edit/:id', upload.array('images',7),authenticateSeller , editProduc
  * @access Private (Seller only)
  */
 router.get('/get/:id', getProduct)
+
+/**
+ * @route Delete /api/products/:productId/variant/:variantId
+ * @desc Delete a variant of Product
+ * @access Private (seller Only)
+ */
+router.delete('/:productId/variant/:variantId', authenticateSeller, deleteVariant)
 
 /**
  * @route POST /api/products/variant/:id

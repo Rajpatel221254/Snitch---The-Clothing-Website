@@ -464,9 +464,11 @@ function VariantForm({ variant, index, onChange, onDelete, onSave }) {
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function SellerProductDetails() {
-  const {id} = useParams();
+  const { id } = useParams();
+  const productId = id
   const navigate = useNavigate();
-  const { handleGetProduct, handleCreateVariant } = useProduct();
+  const { handleGetProduct, handleCreateVariant, handleDeleteVariant } =
+    useProduct();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -502,9 +504,11 @@ export default function SellerProductDetails() {
       prev.map((v) => (v._id === updated._id ? updated : v)),
     );
 
-  const deleteVariant = (vid) => {
-    setVariants((prev) => prev.filter((v) => v._id !== vid));
+  const deleteVariant = async (variantId) => {
+    setVariants((prev) => prev.filter((v) => v._id !== variantId));
     showToast("Variant removed");
+    const data = await handleDeleteVariant({productId, variantId})
+    console.log(data);
   };
 
   const saveVariant = async (variant) => {

@@ -31,3 +31,4 @@ export const getMe = async () => {
   const response = await authApiInstance.get('/me')
   return response.data
 }
+

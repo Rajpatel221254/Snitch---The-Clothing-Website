@@ -2,6 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import productRouter from "./routes/product.routes.js";
+import wishlistRouter from './routes/wishlist.routes.js'
 import cors from "cors";
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
@@ -32,5 +33,6 @@ passport.use(new GoogleStrategy({
 
 app.use("/api/auth", authRouter);
 app.use("/api/products", productRouter);
+app.use('/api/wishlist', wishlistRouter)
 
 export default app;

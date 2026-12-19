@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useProduct } from "../hook/useProduct";
 import HomeProductCard from "../components/HomeProductCard.jsx";
+import { useAuth } from "../../auth/hook/useAuth.js";
 
 export default function Home() {
   const user = useSelector((state) => state.auth.user);
+  const {} = useAuth()
   const { handleGetAllProducts } = useProduct();
   const products = useSelector((state) => state.product.products);
   const loading = useSelector((state) => state.product.loading);
@@ -14,7 +16,11 @@ export default function Home() {
       await handleGetAllProducts();
     }
     fetchData();
-  }, []);
+  }, [user]);
+
+  async function logoutUser() {
+    
+  }
 
   return (
     <div
@@ -54,12 +60,38 @@ export default function Home() {
             >
               Contact
             </a>
+            <a
+              href="/wishlist"
+              className="hidden md:block text-[13px] text-white/40 hover:text-white/80 transition-colors uppercase tracking-[1.5px] no-underline"
+            >
+              Wishlist
+            </a>
 
             {/* Auth buttons */}
             <div className="flex items-center gap-3">
               {user ? (
-                <span className="text-[12px] text-[#FFD700] uppercase tracking-[1.2px]">
+                <span className="text-[12px] text-[#FFD700] uppercase tracking-[1.2px] flex gap-2 items-center">
                   {user.fullname}
+                  <div 
+                    onClick={logoutUser}
+                  className="hover:opacity-70">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      height="20"
+                      width="20"
+                    >
+                      <g id="logout">
+                        <path
+                          id="Union"
+                          fill="#f8d100"
+                          d="M15 5H5v14h10v2H3V3h12zm5.9141 7 -4.7071 4.707 -1.414 -1.414L17.0859 13H9v-2h8.0859L14.793 8.70703l1.414 -1.41406z"
+                          stroke-width="1"
+                        ></path>
+                      </g>
+                    </svg>
+                  </div>
                 </span>
               ) : (
                 <>

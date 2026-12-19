@@ -41,3 +41,8 @@ export const createVariant = async ({id, formData})=>{
     const response = await productApiInstance.post(`/variant/${id}`, formData)
     return response.data
 }
+
+export const deleteVariant = async ({productId, variantId}) => {
+    const response = await productApiInstance.delete(`${productId}/variant/${variantId}`)
+    return response.data
+}

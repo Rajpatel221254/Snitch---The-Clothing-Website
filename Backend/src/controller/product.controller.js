@@ -1,4 +1,5 @@
 import productModel from "../models/product.model.js";
+import wishlistModel from "../models/wishlist.model.js";
 import { uploadImage } from "../services/storage.service.js";
 
 export const createProduct = async (req, res) => {
@@ -160,8 +161,6 @@ export async function createVariant(req, res) {
     );
   }
 
-  console.log(stock, attributes, price);
-
   product.variants.push({
     images,
     price,
@@ -176,3 +175,29 @@ export async function createVariant(req, res) {
     product,
   });
 }
+
+export async function deleteVariant(req, res) {
+  const productId = req.params.productId;
+  const variantId = req.params.variantId;
+  const seller = req.user;
+
+  const updatedProduct = await productModel.findByIdAndUpdate(
+    productId,
+    {
+      $pull: {
+        variants: { _id: variantId },
+      },
+    },
+    { new: true },
+  );
+
+  if (!updatedProduct) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  res.status(200).json({
+    message: "Variant deleted successfully",
+    product: updatedProduct,
+  });
+}
+
